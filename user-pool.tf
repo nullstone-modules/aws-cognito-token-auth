@@ -10,6 +10,7 @@ locals {
   client_secret_secret_id     = try(data.ns_connection.user-pool.outputs.client_secret_secret_id, "")
   access_key_id_secret_id     = try(data.ns_connection.user-pool.outputs.access_key_id_secret_id, "")
   secret_access_key_secret_id = try(data.ns_connection.user-pool.outputs.secret_access_key_secret_id, "")
+  access_role_arn             = try(data.ns_connection.user-pool.outputs.access_role_arn, "")
 }
 
 data "aws_secretsmanager_secret_version" "client_secret" {

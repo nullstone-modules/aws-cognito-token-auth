@@ -11,6 +11,11 @@ output "env" {
     {
       name  = "COGNITO_IDENTITY_POOL_ID"
       value = local.identity_pool_id
+    },
+    // Blank if the user pool does not provide an access role or the app has no IAM role to assume it with
+    {
+      name  = "COGNITO_ROLE_ARN"
+      value = local.assumes_access_role ? local.access_role_arn : ""
     }
   ]
 }
